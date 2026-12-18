@@ -4,34 +4,34 @@ import java.util.ArrayList;
 import java.util.NoSuchElementException;
 
 public final class Stack<T> {
-    private final ArrayList<T> elements = new ArrayList<>();
+    private final ArrayList<T> items = new ArrayList<>();
 
     public void push(T value) {
         if (value == null) {
             throw new IllegalArgumentException("Элемент не может быть null");
         }
-        elements.add(value);
+        items.add(value);
     }
 
     public T pop() {
         if (isEmpty()) {
             throw new NoSuchElementException("Стек пуст");
         }
-        return elements.remove(elements.size() - 1);
+        return items.remove(items.size() - 1);
     }
 
     public T peek() {
         if (isEmpty()) {
             throw new NoSuchElementException("Стек пуст");
         }
-        return elements.get(elements.size() - 1);
+        return items.get(items.size() - 1);
     }
 
     public int size() {
-        return elements.size();
+        return items.size();
     }
 
     public boolean isEmpty() {
-        return elements.isEmpty();
+        return items.isEmpty();
     }
 }
