@@ -1,0 +1,4 @@
+id;title;category;estimatedHours;status
+T-101;Подготовить релиз;backend;8;READY
+T-102;Исправить сборку;devops;3;IN_PROGRESS
+T-103;Оценить макет;frontend;два;TODO
