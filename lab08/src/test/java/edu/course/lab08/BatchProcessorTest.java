@@ -78,7 +78,6 @@ class BatchProcessorTest {
                             }
                             return 10;
                         }
-                        // Первый поток ждёт; второй возьмёт сигнал из очереди только после возврата 20.
                         pool.execute(secondFinished::release);
                         return 20;
                     }, pool);
@@ -166,7 +165,7 @@ class BatchProcessorTest {
             assertSame(interrupted, stopped.getCause());
             assertTrue(Thread.currentThread().isInterrupted());
         } finally {
-            Thread.interrupted(); // Не передаём флаг потоку следующего теста.
+            Thread.interrupted();
         }
     }
 }

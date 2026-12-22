@@ -18,7 +18,6 @@ public final class BatchProcessor<T, R> {
             try {
                 results.add(TaskResult.success(index, function.apply(input)));
             } catch (InterruptedException interrupted) {
-                // Последовательный метод работает в потоке вызывающего и не объявляет throws.
                 Thread.currentThread().interrupt();
                 throw new IllegalStateException("Обработка прервана", interrupted);
             } catch (Exception error) {
@@ -48,14 +47,12 @@ public final class BatchProcessor<T, R> {
                     if (cause instanceof Exception) {
                         results.add(TaskResult.failure(i, (Exception) cause));
                     } else {
-                        // Ошибку JVM не превращаем в обычную ошибку элемента.
                         throw (Error) cause;
                     }
                 }
             }
             return results;
         } catch (InterruptedException | RuntimeException | Error aborted) {
-            // Отменяем только свои задачи. Сам executor принадлежит вызывающему коду.
             for (Future<R> future : futures) {
                 future.cancel(true);
             }
